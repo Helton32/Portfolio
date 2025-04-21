@@ -1,213 +1,414 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CV - Barast Halick</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-        }
-        .container {
-            width: 100%;
-            max-width: 1000px;
-            margin: auto;
-            background-color: white;
-            padding: 20px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-            display: flex;
-            flex-direction: row;
-        }
-        .sidebar {
-            background-color: #343a40;
-            color: white;
-            padding: 20px;
-            height: auto;
-            width: 35%;
-        }
-        .sidebar h2, .sidebar h3 {
-            color: white;
-        }
-        .sidebar .info-icon {
-            margin-right: 10px;
-        }
-        .content {
-            padding: 20px;
-            width: 65%;
-        }
-        .content h2 {
-            border-bottom: 2px solid #343a40;
-            padding-bottom: 5px;
-            margin-top: 0;
-        }
-        .clearfix::after {
-            content: "";
-            clear: both;
-            display: table;
-        }
-        .photo {
-            width: 150px; /* Augmenter la taille de la photo */
-            height: 150px; /* Augmenter la taille de la photo */
-            border: 2px solid white;
-            border-radius: 50%;
-            margin-bottom: 20px; /* Ajuster la marge en bas pour plus d'espace */
-            overflow: hidden;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin: 0 auto; /* Centrer la photo horizontalement */
-        }
-        .photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .sidebar h3 {
-            margin-top: 30px; /* Espacer les sections de la sidebar */
-        }
-        .sidebar p {
-            margin-bottom: 15px; /* Espacer les éléments textuels */
-        }
-
-        /* Styles d'impression */
-        @media print {
-            .container {
-                box-shadow: none;
-                width: 100%;
-                max-width: none;
-                padding: 0;
-                margin: 0;
-            }
-            .sidebar, .content {
-                width: 100%;
-                box-shadow: none;
-                background: none;
-                padding: 10px;
-            }
-            .photo {
-                width: 100px; /* Réduire la taille de la photo pour l'impression */
-                height: 100px;
-                margin-bottom: 10px;
-            }
-            .content h2 {
-                border-bottom: 1px solid #343a40;
-            }
-        }
-    </style>
-</head>
-<body>
-    <div class="container">
-        <!-- Barre latérale gauche -->
-        <div class="sidebar">
-            <div class="photo">
-                <img src="chemin/vers/votre/photo.jpg" >
-            </div>
+<x-app-layout>
+    <!-- Hero Section -->
+    <section class="pt-12 pb-20 bg-gradient-to-br from-blue-600 to-indigo-800 text-white relative overflow-hidden rounded-xl shadow-sm mb-6">
+        <div class="absolute inset-0">
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-600 to-indigo-800 opacity-90"></div>
+            <div class="absolute inset-0 bg-grid-white opacity-10"></div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center">
-                <h2>Barast Halick</h2>
-                <p>
-                    <i class="fas fa-map-marker-alt info-icon"></i>
-                    Rivière Roche, Résidence Caraïbes , Fort de France 97200
-                </p>
-                <p>
-                    <i class="fas fa-phone info-icon"></i>
-                    0748662887
-                </p>
-                <p>
-                    <i class="fas fa-envelope info-icon"></i>
-                    halickdu31@hotmail.fr
+                <h1 class="text-4xl font-extrabold sm:text-5xl mb-6 leading-tight">
+                    Nos <span class="text-blue-200">Services</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-xl text-blue-100">
+                    Des solutions digitales innovantes et sur mesure pour votre entreprise
                 </p>
             </div>
-
-            <h3>Compétences</h3>
-            <ul>
-                <li>Installation informatique</li>
-                <li>Programmation : C, PHP(Laravel),Javascript,React,React Native</li>
-                <li>Gestion de projet</li>
-                <li>Communication</li>
-            </ul>
-
-            <h3>Langues</h3>
-            <ul>
-                <li>Francais : Langue courante</li>
-                <li>Anglais : Bon niveau</li>
-                <li>Espagnol : Moyen</li>
-            </ul>
-
-            <h3>Centres d'Intérêt</h3>
-            <ul>
-                <li>Football</li>
-                <li>Musculation</li>
-                <li>High-tech</li>
-                <li>Programmation</li>
-            </ul>
-
-            <h3>Références</h3>
-            <p>Disponible sur demande </p>
         </div>
+    </section>
 
-        <!-- Contenu principal -->
-        <div class="content">
-            <h2>
-                <i class="fas fa-user-circle info-icon"></i>
-                Profil Professionnel
-            </h2>
-            <p>
-                Passionné par l'informatique, je suis un jeune développeur en pleine formation, prêt à relever de nouveaux défis.
-                Doté d'un esprit d'initiative et d'une forte motivation, je cherche à mettre en pratique mes compétences dans le cadre d'un stage enrichissant.
-                Mon objectif ? Devenir un développeur incontournable dans le domaine des applications web et mobiles.
-            </p>
-
-            <h2>
-                <i class="fas fa-briefcase info-icon"></i>
-                Expérience Professionnelle
-            </h2>
-            <div>
-                <h5>Dépanneur Informatique (Freelance) <i class="fas fa-tools info-icon"></i></h5>
-                <p><i>2020 - 2022</i></p>
-                <ul>
-                    <li>Installation et maintenance de systèmes informatiques avec un haut niveau de satisfaction client.</li>
-                    <li>Résolution rapide et efficace des problèmes techniques.</li>
-                    <li>Accompagnement personnalisé pour améliorer les performances des équipements des clients.</li>
-                </ul>
-            </div>
-            <div>
-                <h5>Gérant de Pizzeria <i class="fas fa-briefcase info-icon"></i></h5>
-                <p><i>L'As de Pizz, 2018 - 2020</i></p>
-                <ul>
-                    <li>Gestion d'une équipe dynamique et optimisation des opérations quotidiennes.</li>
-                    <li>Coordination efficace des stocks et des commandes pour une fluidité maximale.</li>
-                    <li>Création d'une relation client forte, avec un taux de fidélisation élevé.</li>
-                </ul>
+    <!-- Services Overview Section -->
+    <section class="py-16 bg-white rounded-xl shadow-sm mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
+                    Expertises
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-4">
+                    Notre gamme de services
+                </h2>
+                <p class="max-w-2xl mx-auto text-xl text-gray-600">
+                    Yalink vous accompagne dans toutes les étapes de votre transformation digitale
+                </p>
             </div>
 
-            <h2>
-                <i class="fas fa-graduation-cap info-icon"></i>
-                Formation
-            </h2>
-            <ul>
-                <li>TP Concepteur Développeur d'Applications Web/Mobile (2024-2025)</li>(IMFPA Dillon - Martinique)
-                <li>Licence Mathematique (2018-2019)</li>(Université Toulouse Mirail)
-                <li>Concours TSEEAC et Technicien Meteo (2017)</li>
-                <li>DUT Réseaux et Télécoms (2015 - 2016)</li>(IUT de Blagnac)
-                <li>Baccalauréat STI2D option SIN (2014-2015)</li>(Lycée Deodat de Severac - Toulouse)
-            </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Mobile Development -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-smartphone-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Applications Mobiles</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Applications natives et cross-platform pour iOS et Android.
+                        </p>
+                        <a href="#mobile-development" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
 
-            <h2>
-                <i class="fas fa-project-diagram info-icon"></i>
-                Projets Réalisés
-            </h2>
-            <ul>
-                <li>StreetFoodDelivery : Création d'une boutique en ligne performante et moderne.</li>
-                <li>Green Connect : Site web et application mobile pour thermostat connecté</li>
-                <li>Gestion des rendez-vous : Conception d'un logiciel intuitif pour la gestion des rendez-vous techniques.</li>
-                <li>To-Do List Dynamique : Développement d'une application interactive pour une gestion optimisée des tâches.</li>
-                <li>Portfolio : Réalisation d'un portfolio en ligne pour présenter mes projets et compétences.</li>
-            </ul>
+                <!-- Web Development -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-code-s-slash-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Développement Web</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Sites vitrines, applications web et plateformes complexes.
+                        </p>
+                        <a href="#web-development" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- E-commerce Solutions -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-shopping-cart-2-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Solutions E-commerce</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Boutiques en ligne personnalisées et intégration de paiement.
+                        </p>
+                        <a href="#e-commerce" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- UX/UI Design -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-layout-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Design UX/UI</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Interfaces intuitives centrées sur l'expérience utilisateur.
+                        </p>
+                        <a href="#ux-ui-design" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Consulting -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-customer-service-2-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Conseil & Stratégie</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Accompagnement stratégique et expertise technique.
+                        </p>
+                        <a href="#consulting" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Maintenance & Support -->
+                <div class="bg-gray-50 rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
+                    <div class="h-3 bg-gradient-to-r from-blue-500 to-indigo-600"></div>
+                    <div class="p-8">
+                        <div class="flex items-center justify-center h-16 w-16 rounded-full bg-blue-100 text-blue-600 mb-6 mx-auto">
+                            <i class="ri-tools-line text-3xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 text-center mb-4">Maintenance & Support</h3>
+                        <p class="text-gray-600 mb-6 text-center">
+                            Suivi, mises à jour et évolution de vos applications.
+                        </p>
+                        <a href="#maintenance" class="flex items-center justify-center text-blue-600 font-medium hover:text-blue-800 transition">
+                            <span>En savoir plus</span>
+                            <i class="ri-arrow-right-line ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
-    </div>
+    </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-</body>
-</html>
+    <!-- Mobile Development Section -->
+    <section id="mobile-development" class="py-16 bg-gray-50 rounded-xl shadow-sm mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg transform -skew-y-6 sm:skew-y-0 sm:rotate-6 sm:rounded-3xl"></div>
+                        <img src="https://placehold.co/600x400/FFFFFF/0096FF/png?text=Mobile+Development" alt="Mobile Development" class="relative rounded-3xl shadow-lg">
+                    </div>
+                </div>
+                <div>
+                    <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
+                        Applications Mobiles
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-6">
+                        Solutions mobiles performantes et intuitives
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Nous développons des applications mobiles natives et cross-platform qui offrent une expérience utilisateur exceptionnelle tout en répondant à vos objectifs business.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-android-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Applications Android</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Applications natives en Kotlin et Java avec une compatibilité optimale pour tous les appareils Android.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-apple-fill"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Applications iOS</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Applications natives en Swift avec une interface respectant les guidelines d'Apple et offrant une expérience optimale.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-code-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Applications Cross-Platform</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Développement avec React Native et Flutter pour créer des applications performantes fonctionnant sur iOS et Android à partir d'une base de code unique.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
+                        Discuter de votre projet mobile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Web Development Section -->
+    <section id="web-development" class="py-16 bg-white rounded-xl shadow-sm mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="lg:order-2 mb-12 lg:mb-0">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg transform -skew-y-6 sm:skew-y-0 sm:-rotate-6 sm:rounded-3xl"></div>
+                        <img src="https://placehold.co/600x400/FFFFFF/0096FF/png?text=Web+Development" alt="Web Development" class="relative rounded-3xl shadow-lg">
+                    </div>
+                </div>
+                <div class="lg:order-1">
+                    <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
+                        Développement Web
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-6">
+                        Sites et applications web sur mesure
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        De la simple vitrine à l'application web complexe, nous développons des solutions performantes, sécurisées et adaptées à vos besoins spécifiques.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-window-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Sites Vitrines et Corporate</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Sites élégants et responsives qui mettent en valeur votre marque et optimisés pour le référencement.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-code-box-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Applications Web</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Développement d'applications web interactives avec des interfaces modernes (React, Vue.js) et des backends robustes.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-database-2-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Intégration et API</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Création d'API RESTful et intégration avec des services tiers pour connecter vos systèmes existants.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
+                        Discuter de votre projet web
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-commerce Section -->
+    <section id="e-commerce" class="py-16 bg-gray-50 rounded-xl shadow-sm mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:grid lg:grid-cols-2 lg:gap-16 items-center">
+                <div class="mb-12 lg:mb-0">
+                    <div class="relative">
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-indigo-600 shadow-lg transform -skew-y-6 sm:skew-y-0 sm:rotate-6 sm:rounded-3xl"></div>
+                        <img src="https://placehold.co/600x400/FFFFFF/0096FF/png?text=E-commerce" alt="E-commerce Solutions" class="relative rounded-3xl shadow-lg">
+                    </div>
+                </div>
+                <div>
+                    <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium bg-blue-100 text-blue-800 mb-4">
+                        Solutions E-commerce
+                    </div>
+                    <h2 class="text-3xl font-extrabold text-gray-900 sm:text-4xl mb-6">
+                        Boutiques en ligne performantes
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Transformez votre activité avec une boutique en ligne personnalisée, optimisée pour les conversions et offrant une expérience d'achat exceptionnelle.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-store-3-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Plateformes E-commerce</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Développement de boutiques personnalisées avec WooCommerce, Shopify ou solutions sur mesure selon vos besoins.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-bank-card-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Intégration de Paiement</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Intégration sécurisée des principales solutions de paiement (Stripe, PayPal, etc.) et gestion des transactions.
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <div class="flex items-center justify-center h-8 w-8 rounded-md bg-blue-600 text-white">
+                                    <i class="ri-truck-line"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Gestion de Stock et Commandes</h3>
+                                <p class="mt-2 text-gray-600">
+                                    Systèmes de gestion des stocks, suivi des commandes et intégration avec vos outils existants.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
+                        Lancer votre projet e-commerce
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-16 bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-sm mb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="px-6 py-8 md:py-12 lg:flex lg:items-center lg:justify-between">
+                <div>
+                    <h2 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+                        <span class="block">Prêt à concrétiser votre projet digital?</span>
+                        <span class="block text-blue-200">Contactez notre équipe dès aujourd'hui.</span>
+                    </h2>
+                    <p class="mt-4 max-w-3xl text-lg text-blue-100">
+                        Discutons ensemble de vos besoins et de la façon dont Yalink peut vous aider à atteindre vos objectifs.
+                    </p>
+                </div>
+                <div class="mt-8 lg:mt-0 lg:ml-8">
+                    <div class="flex flex-col space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
+                        <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-blue-50 transform transition-all duration-300 hover:scale-105 shadow-lg">
+                            Nous contacter
+                        </a>
+                        <a href="{{ route('portfolio') }}" class="inline-flex items-center justify-center px-5 py-3 border border-white text-base font-medium rounded-md text-white hover:bg-blue-700 transform transition-all duration-300 hover:scale-105">
+                            Voir nos réalisations
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Script pour le défilement fluide -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</x-app-layout>
