@@ -1,0 +1,292 @@
+/* Navigation améliorée - DESIGN PROFESSIONNEL */
+
+/* Navigation principale */
+nav {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+}
+
+.dark nav {
+    background: rgba(17, 24, 39, 0.95);
+}
+
+/* Logo amélioré */
+nav a[href*="home"] {
+    font-weight: 800;
+    font-size: 1.5rem;
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 2px 4px rgba(59, 130, 246, 0.3);
+}
+
+/* Dropdowns desktop - Style amélioré */
+.dropdown-menu {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    backdrop-filter: blur(16px);
+    z-index: 60;
+    min-width: 240px;
+}
+
+.dark .dropdown-menu {
+    background: rgba(31, 41, 55, 0.95);
+    border-color: #374151;
+}
+
+/* Items des dropdowns */
+.dropdown-item {
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin: 4px 8px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    transform: translateX(4px);
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.dropdown-item .ri-line {
+    font-size: 18px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Bouton consultation mis en valeur */
+.consultation-btn {
+    background: linear-gradient(135deg, #10b981, #059669);
+    box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.3);
+    transform: translateY(0);
+    transition: all 0.2s ease;
+}
+
+.consultation-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px 0 rgba(16, 185, 129, 0.4);
+}
+
+/* Améliorations mobiles */
+@media (max-width: 640px) {
+    /* Menu mobile */
+    .mobile-menu {
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(20px);
+        border-top: 1px solid #e5e7eb;
+    }
+    
+    .dark .mobile-menu {
+        background: rgba(17, 24, 39, 0.98);
+        border-top-color: #374151;
+    }
+    
+    /* Dropdowns mobiles */
+    .mobile-dropdown {
+        background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+        border-left: 3px solid #3b82f6;
+        border-radius: 0 8px 8px 0;
+        margin: 8px 0;
+    }
+    
+    .dark .mobile-dropdown {
+        background: linear-gradient(135deg, #1f2937, #111827);
+        border-left-color: #6366f1;
+    }
+    
+    /* Boutons mobiles améliorés */
+    .mobile-dropdown-toggle {
+        padding: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+    }
+    
+    .mobile-dropdown-toggle:hover {
+        background: rgba(59, 130, 246, 0.1);
+    }
+    
+    .mobile-dropdown-toggle.active {
+        background: rgba(59, 130, 246, 0.15);
+        color: #1d4ed8;
+    }
+    
+    /* Liens mobiles */
+    .mobile-nav-link {
+        padding: 12px 16px;
+        border-left: 4px solid transparent;
+        transition: all 0.2s ease;
+    }
+    
+    .mobile-nav-link:hover {
+        border-left-color: #3b82f6;
+        background: rgba(59, 130, 246, 0.05);
+        padding-left: 20px;
+    }
+    
+    .mobile-nav-link.active {
+        border-left-color: #1d4ed8;
+        background: rgba(29, 78, 216, 0.1);
+        color: #1d4ed8;
+        font-weight: 600;
+    }
+    
+    /* Hamburger amélioré */
+    .hamburger {
+        padding: 8px;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+    }
+    
+    .hamburger:hover {
+        background: rgba(59, 130, 246, 0.1);
+    }
+    
+    .hamburger svg {
+        transition: transform 0.3s ease;
+    }
+    
+    .hamburger.active svg {
+        transform: rotate(90deg);
+    }
+}
+
+/* Animations et transitions */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+}
+
+.dropdown-enter {
+    animation: slideDown 0.2s ease-out forwards;
+}
+
+.dropdown-leave {
+    animation: slideUp 0.15s ease-in forwards;
+}
+
+/* Icônes Remix améliorées */
+.ri-line {
+    transition: all 0.2s ease;
+}
+
+.dropdown-item:hover .ri-line {
+    transform: scale(1.1);
+    color: #3b82f6;
+}
+
+/* Badges de notification */
+.notification-badge {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+    min-width: 18px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3);
+}
+
+/* Bouton Se connecter */
+.login-btn {
+    border: 2px solid #3b82f6;
+    color: #3b82f6;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.login-btn:hover {
+    background: #3b82f6;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* Focus states pour l'accessibilité */
+button:focus,
+a:focus {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Scrollbar personnalisée pour les longs menus */
+.dropdown-menu::-webkit-scrollbar {
+    width: 6px;
+}
+
+.dropdown-menu::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 3px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 3px;
+}
+
+.dropdown-menu::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}
+
+/* Responsive improvements */
+@media (min-width: 641px) and (max-width: 1024px) {
+    .nav-link {
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    
+    .dropdown-menu {
+        min-width: 200px;
+    }
+}
+
+/* Dark mode specific improvements */
+.dark .dropdown-item:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.dark .mobile-dropdown-toggle:hover {
+    background: rgba(99, 102, 241, 0.2);
+}
+
+.dark .mobile-nav-link:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-left-color: #6366f1;
+}
+
+/* Performance optimizations */
+.dropdown-menu,
+.mobile-dropdown {
+    will-change: transform, opacity;
+    transform: translateZ(0);
+}
+
+/* Print styles */
+@media print {
+    nav {
+        display: none !important;
+    }
+}

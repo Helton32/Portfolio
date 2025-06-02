@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
         // Appeler AdminUserSeeder pour créer l'utilisateur admin
         $this->call(AdminUserSeeder::class);
         
+        // Ajouter les projets (apps mobiles et sites Laravel)
+        $this->call(ProjectSeeder::class);
+        
         // Vous pouvez également conserver cette partie si vous voulez un utilisateur de test supplémentaire
         // User::factory()->create([
         //     'name' => 'Test User',

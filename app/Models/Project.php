@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Carbon\Carbon;
 
 class Project extends Model
 {
@@ -17,6 +18,11 @@ class Project extends Model
         'url',
         'completion_date',
         'technologies'
+    ];
+    
+    // Cast completion_date to Carbon instance
+    protected $casts = [
+        'completion_date' => 'date',
     ];
     
     // Accessor to get the full image URL
@@ -33,6 +39,21 @@ class Project extends Model
     // Convert technologies string to array
     public function getTechnologiesArrayAttribute()
     {
-        return explode(',', $this->technologies);
+        if (empty($this->technologies)) {
+            return [];
+        }
+        return array_map('trim', explode(',', $this->technologies));
+    }
+    
+    // Accessor for formatted completion date
+    public function getFormattedCompletionDateAttribute()
+    {
+        return $this->completion_date ? $this->completion_date->format('F Y') : null;
+    }
+    
+    // Accessor for short completion date
+    public function getShortCompletionDateAttribute()
+    {
+        return $this->completion_date ? $this->completion_date->format('M Y') : null;
     }
 }

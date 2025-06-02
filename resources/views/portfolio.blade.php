@@ -1,322 +1,209 @@
 <x-app-layout>
-    <section class="bg-white rounded-xl shadow-sm mb-6 p-6">
-        <div class="text-center mb-5">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl shadow-sm mb-8 p-8">
+        <div class="text-center mb-8">
             <h1 class="text-4xl font-extrabold text-gray-900 sm:text-5xl mb-4">
-                Nos <span class="text-blue-600">Réalisations</span>
+                Mes <span class="text-blue-600">Réalisations</span>
             </h1>
-            <p class="max-w-2xl mx-auto text-xl text-gray-600">
-                Découvrez quelques-uns de nos projets emblématiques
+            <p class="max-w-3xl mx-auto text-xl text-gray-600 mb-6">
+                Applications mobiles React Native et projets web Laravel développés avec passion et expertise technique
             </p>
-        </div>
-        
-        @if(session('success'))
-        <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6" role="alert">
-            <span class="block sm:inline">{{ session('success') }}</span>
-        </div>
-        @endif
-
-        @auth
-        <div class="text-center mb-8">
-            <a href="{{ route('projects.create') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-green-600 hover:bg-green-700 transition mr-3">
-                <i class="ri-add-line mr-2"></i> Ajouter un projet
-            </a>
-            <a href="{{ route('admin.backgrounds') }}" class="inline-flex items-center justify-center px-5 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition">
-                <i class="ri-image-edit-line mr-2"></i> Gérer l'arrière-plan
+            
+            <!-- CTA Consultation -->
+            <a href="{{ route('consultations.index') }}" 
+               class="inline-flex items-center bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-3 rounded-lg font-semibold hover:from-green-600 hover:to-emerald-700 transition-all shadow-lg">
+                <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448c6.553 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                Discutons de votre projet
             </a>
         </div>
-        @endauth
         
-        <div class="text-center mb-8">
-            <div class="inline-flex flex-wrap justify-center gap-2">
-                <button class="px-4 py-2 rounded-full bg-blue-600 text-white font-medium transition hover:bg-blue-700 filter-button active" data-filter="all">
-                    Tous
-                </button>
-                
-                @php
-                    $categories = isset($projects) ? $projects->pluck('category')->unique()->filter() : collect(['mobile', 'web', 'ecommerce']);
-                @endphp
-                
-                @foreach($categories as $category)
-                    <button class="px-4 py-2 rounded-full bg-gray-200 text-gray-700 font-medium transition hover:bg-gray-300 filter-button" data-filter="{{ $category }}">
-                        @if($category == 'mobile')
-                            Applications mobiles
-                        @elseif($category == 'web')
-                            Sites web
-                        @elseif($category == 'ecommerce')
-                            E-commerce
-                        @else
-                            {{ ucfirst($category) }}
-                        @endif
-                    </button>
-                @endforeach
+        <!-- Statistiques -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div class="bg-white text-center p-6 rounded-xl shadow-sm">
+                <div class="text-3xl font-bold text-blue-600 mb-2">3</div>
+                <div class="text-sm text-gray-600">Apps Mobiles</div>
             </div>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @if(isset($projects) && $projects->count() > 0)
-                @foreach($projects as $project)
-                    <div class="portfolio-item-container" data-category="{{ $project->category }}">
-                        <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                            <div class="relative">
-                                <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="w-full h-56 object-cover">
-                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                                <div class="absolute bottom-0 left-0 p-6 text-white">
-                                    <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">
-                                        @if($project->category == 'mobile')
-                                            Application Mobile
-                                        @elseif($project->category == 'web')
-                                            Site Web
-                                        @elseif($project->category == 'ecommerce')
-                                            E-commerce
-                                        @else
-                                            {{ ucfirst($project->category) }}
-                                        @endif
-                                    </span>
-                                    <h3 class="text-xl font-bold mb-1">{{ $project->title }}</h3>
-                                    <p class="text-gray-200 mb-2">{{ Str::limit($project->description, 80) }}</p>
-                                    
-                                    @if($project->technologies)
-                                        <div class="flex flex-wrap gap-1 mt-2">
-                                            @foreach($project->getTechnologiesArrayAttribute() as $tech)
-                                                <span class="bg-gray-700 text-gray-200 px-2 py-1 rounded text-xs">{{ $tech }}</span>
-                                            @endforeach
-                                        </div>
-                                    @endif
-                                </div>
-                            </div>
-                            
-                            <div class="p-4 flex justify-between items-center">
-                                <a href="{{ route('projects.show', $project) }}" class="text-blue-600 hover:text-blue-800 font-medium">
-                                    Voir les détails
-                                </a>
-                                
-                                @auth
-                                <div class="flex gap-2">
-                                    <a href="{{ route('projects.edit', $project) }}" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
-                                        <i class="ri-edit-line mr-1"></i> Éditer
-                                    </a>
-                                    <form action="{{ route('projects.destroy', $project) }}" method="POST" class="inline">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="inline-flex items-center px-3 py-1 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce projet?')">
-                                            <i class="ri-delete-bin-line mr-1"></i> Supprimer
-                                        </button>
-                                    </form>
-                                </div>
-                                @endauth
-                            </div>
-                        </div>
-                    </div>
-                @endforeach
-            @else
-                <!-- Default projects when database is empty -->
-                <div class="portfolio-item-container" data-category="mobile">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-mobile.jpg') }}" alt="FoodDelivery Pro" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=FoodDelivery+Pro'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">Application Mobile</span>
-                                <h3 class="text-xl font-bold mb-1">FoodDelivery Pro</h3>
-                                <p class="text-gray-200">Application de livraison de repas pour restaurants (iOS & Android)</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item-container" data-category="web">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-web.jpg') }}" alt="SmartConnect" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=SmartConnect'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">Site Web</span>
-                                <h3 class="text-xl font-bold mb-1">SmartConnect</h3>
-                                <p class="text-gray-200">Plateforme IoT pour la gestion de thermostats connectés</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item-container" data-category="mobile">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-mobile2.jpg') }}" alt="MedicalApp" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=MedicalApp'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">Application Mobile</span>
-                                <h3 class="text-xl font-bold mb-1">MedicalApp</h3>
-                                <p class="text-gray-200">Solution de gestion de rendez-vous médicaux pour iOS et Android</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item-container" data-category="web">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-web2.jpg') }}" alt="TaskManager Enterprise" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=TaskManager+Enterprise'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">Application Web</span>
-                                <h3 class="text-xl font-bold mb-1">TaskManager Enterprise</h3>
-                                <p class="text-gray-200">Application de gestion de projets pour grandes entreprises</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item-container" data-category="ecommerce">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-ecommerce.jpg') }}" alt="E-Shop Premium" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=E-Shop+Premium'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">E-commerce</span>
-                                <h3 class="text-xl font-bold mb-1">E-Shop Premium</h3>
-                                <p class="text-gray-200">Plateforme e-commerce complète avec application mobile</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="portfolio-item-container" data-category="mobile">
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden transition duration-300 transform hover:-translate-y-2 hover:shadow-lg">
-                        <div class="relative">
-                            <img src="{{ asset('images/portfolio/default-mobile3.jpg') }}" alt="Fitness Tracker" class="w-full h-56 object-cover" onerror="this.src='https://via.placeholder.com/400x250?text=Fitness+Tracker'">
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-80"></div>
-                            <div class="absolute bottom-0 left-0 p-6 text-white">
-                                <span class="inline-block px-3 py-1 text-xs font-semibold rounded-full bg-blue-600 text-white mb-2">Application Mobile</span>
-                                <h3 class="text-xl font-bold mb-1">Fitness Tracker</h3>
-                                <p class="text-gray-200">Application de suivi sportif avec analyses personnalisées</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            @endif
-        </div>
-    </section>
-    
-    <!-- Testimonials Section -->
-    <section class="bg-white rounded-xl shadow-sm mb-6 p-6">
-        <div class="text-center mb-6">
-            <h2 class="text-3xl font-bold text-gray-900">Ce que nos clients disent de nous</h2>
-        </div>
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div class="bg-gray-50 p-6 rounded-xl shadow-sm relative">
-                <div class="absolute top-4 left-4 text-blue-600 opacity-10 text-6xl font-serif">"</div>
-                <div class="relative z-10">
-                    <p class="text-gray-700 italic mb-6">
-                        "Yalink a parfaitement compris nos besoins et a livré une application qui dépasse toutes nos attentes. Leur expertise en développement mobile a été cruciale pour le succès de notre projet."
-                    </p>
-                    <div class="flex items-center">
-                        <img src="{{ asset('images/profile/client1.jpg') }}" alt="Client 1" class="w-12 h-12 rounded-full mr-4" onerror="this.src='{{ asset('images/profile/default-avatar.jpg') }}'">
-                        <div>
-                            <h4 class="text-lg font-bold text-gray-900">Marie Dupont</h4>
-                            <p class="text-blue-600">Directrice Marketing, RestauGroup</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-white text-center p-6 rounded-xl shadow-sm">
+                <div class="text-3xl font-bold text-green-600 mb-2">5+</div>
+                <div class="text-sm text-gray-600">Sites Web</div>
             </div>
-            
-            <div class="bg-gray-50 p-6 rounded-xl shadow-sm relative">
-                <div class="absolute top-4 left-4 text-blue-600 opacity-10 text-6xl font-serif">"</div>
-                <div class="relative z-10">
-                    <p class="text-gray-700 italic mb-6">
-                        "La réactivité et le professionnalisme de l'équipe Yalink ont fait toute la différence. Notre site e-commerce a vu ses conversions augmenter de 45% dès le premier mois après le lancement."
-                    </p>
-                    <div class="flex items-center">
-                        <img src="{{ asset('images/profile/client2.jpg') }}" alt="Client 2" class="w-12 h-12 rounded-full mr-4" onerror="this.src='{{ asset('images/profile/default-avatar.jpg') }}'">
-                        <div>
-                            <h4 class="text-lg font-bold text-gray-900">Jean Bernard</h4>
-                            <p class="text-blue-600">CEO, FashionStore</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-white text-center p-6 rounded-xl shadow-sm">
+                <div class="text-3xl font-bold text-purple-600 mb-2">100%</div>
+                <div class="text-sm text-gray-600">Clients Satisfaits</div>
             </div>
-            
-            <div class="bg-gray-50 p-6 rounded-xl shadow-sm relative">
-                <div class="absolute top-4 left-4 text-blue-600 opacity-10 text-6xl font-serif">"</div>
-                <div class="relative z-10">
-                    <p class="text-gray-700 italic mb-6">
-                        "L'accompagnement de Yalink a été déterminant dans notre transformation digitale. Leur expertise technique combinée à leur vision stratégique a fait de notre application un véritable succès."
-                    </p>
-                    <div class="flex items-center">
-                        <img src="{{ asset('images/profile/client3.jpg') }}" alt="Client 3" class="w-12 h-12 rounded-full mr-4" onerror="this.src='{{ asset('images/profile/default-avatar.jpg') }}'">
-                        <div>
-                            <h4 class="text-lg font-bold text-gray-900">Sophie Leroy</h4>
-                            <p class="text-blue-600">CTO, MedTech Solutions</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="bg-white text-center p-6 rounded-xl shadow-sm">
+                <div class="text-3xl font-bold text-orange-600 mb-2">5+</div>
+                <div class="text-sm text-gray-600">Années d'Exp.</div>
             </div>
-            
-            <div class="bg-gray-50 p-6 rounded-xl shadow-sm relative">
-                <div class="absolute top-4 left-4 text-blue-600 opacity-10 text-6xl font-serif">"</div>
-                <div class="relative z-10">
-                    <p class="text-gray-700 italic mb-6">
-                        "Ce qui distingue Yalink des autres prestataires, c'est leur capacité à comprendre les enjeux business derrière les aspects techniques. Ils ont été de véritables partenaires dans notre projet."
-                    </p>
-                    <div class="flex items-center">
-                        <img src="{{ asset('images/profile/client4.jpg') }}" alt="Client 4" class="w-12 h-12 rounded-full mr-4" onerror="this.src='{{ asset('images/profile/default-avatar.jpg') }}'">
-                        <div>
-                            <h4 class="text-lg font-bold text-gray-900">Paul Martin</h4>
-                            <p class="text-blue-600">Directeur Digital, ThermoConnect</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-    
-    <!-- CTA Section -->
-    <section class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-xl shadow-md overflow-hidden mb-6">
-        <div class="max-w-7xl mx-auto py-12 px-6 lg:px-8 text-center text-white">
-            <h2 class="text-3xl font-extrabold mb-4">Vous avez un projet ?</h2>
-            <p class="text-xl text-blue-100 mb-8">Discutons ensemble de vos besoins et objectifs</p>
-            <a href="{{ route('contact') }}" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-md text-blue-600 bg-white hover:bg-gray-100 md:py-4 md:text-lg md:px-10 transition transform hover:scale-105">
-                Contactez-nous
-            </a>
         </div>
     </section>
 
-    <!-- Portfolio filtering script -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const filterButtons = document.querySelectorAll('.filter-button');
-            const portfolioItems = document.querySelectorAll('.portfolio-item-container');
-            
-            filterButtons.forEach(button => {
-                button.addEventListener('click', function() {
-                    const filterValue = this.getAttribute('data-filter');
-                    
-                    // Remove active class from all buttons
-                    filterButtons.forEach(btn => {
-                        btn.classList.remove('active');
-                        btn.classList.remove('bg-blue-600');
-                        btn.classList.remove('text-white');
-                        btn.classList.add('bg-gray-200');
-                        btn.classList.add('text-gray-700');
-                    });
-                    
-                    // Add active class to clicked button
-                    this.classList.add('active');
-                    this.classList.remove('bg-gray-200');
-                    this.classList.remove('text-gray-700');
-                    this.classList.add('bg-blue-600');
-                    this.classList.add('text-white');
-                    
-                    // Filter items
-                    portfolioItems.forEach(item => {
-                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
-                            item.style.display = 'block';
-                        } else {
-                            item.style.display = 'none';
-                        }
-                    });
-                });
-            });
-        });
-    </script>
+    <!-- Applications Mobiles -->
+    <section class="bg-white rounded-xl shadow-sm mb-8 p-8">
+        <div class="text-center mb-8">
+            <h2 class="text-3xl font-bold text-gray-900 mb-4">📱 Applications Mobiles</h2>
+            <p class="text-xl text-gray-600 mb-6">Développées avec React Native, TypeScript et Firebase</p>
+            <a href="{{ route('mobile-apps') }}" class="text-blue-600 hover:text-blue-800 font-semibold">
+                Voir tous les détails techniques →
+            </a>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- CleanConnect -->
+            <div class="group bg-gradient-to-br from-indigo-50 to-purple-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <div class="relative overflow-hidden">
+                    <img src="{{ asset('images/projects/mobile/cleanconnect-real.png') }}" 
+                    alt="CleanConnect - App de nettoyage" 
+                         class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-indigo-600 text-white px-3 py-1 rounded-full text-sm font-semibold">🧚‍♀️ Services</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4">
+                        <span class="bg-white/90 text-gray-900 px-2 py-1 rounded text-xs font-medium">React Native</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">CleanConnect</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Plateforme de mise en relation pour services de nettoyage avec thème magique. 
+                        Chat temps réel, paiements Stripe, géolocalisation.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">React Native</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">Laravel</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">Stripe</span>
+                        <span class="bg-indigo-100 text-indigo-800 px-2 py-1 rounded text-xs">Pusher</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/Helton32/CleanConnectApp" target="_blank" 
+                           class="text-indigo-600 hover:text-indigo-800 font-semibold text-sm flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <span class="text-xs text-gray-500">Laravel + React Native</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SportApp -->
+            <div class="group bg-gradient-to-br from-green-50 to-teal-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <div class="relative overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=300&fit=crop&crop=center" 
+                         alt="SportApp - Application fitness" 
+                         class="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-500">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-green-600 text-white px-3 py-1 rounded-full text-sm font-semibold">🏃‍♂️ Fitness</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4">
+                        <span class="bg-white/90 text-gray-900 px-2 py-1 rounded text-xs font-medium">TypeScript</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">SportApp</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Application de gestion sportive et suivi fitness. Profils utilisateurs, 
+                        suivi des données corporelles, indicateurs de progression.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">React Native</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">TypeScript</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Laravel API</span>
+                        <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Sanctum</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/Helton32/Sport" target="_blank" 
+                           class="text-green-600 hover:text-green-800 font-semibold text-sm flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <span class="text-xs text-gray-500">API Laravel + Mobile</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ChatApp -->
+            <div class="group bg-gradient-to-br from-pink-50 to-rose-50 rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-300">
+                <div class="relative overflow-hidden">
+                    <div class="flex space-x-1 h-48">
+                        <img src="{{ asset('images/projects/mobile/chatapp-login.png') }}" 
+                             alt="ChatApp Login" 
+                             class="w-1/4 h-full object-cover rounded-l opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                        <img src="{{ asset('images/projects/mobile/chatapp-profile.png') }}" 
+                             alt="ChatApp Profile" 
+                             class="w-1/4 h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-300">
+                        <img src="{{ asset('images/projects/mobile/chatapp-friends.png') }}" 
+                             alt="ChatApp Friends" 
+                             class="w-1/2 h-full object-cover rounded-r group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
+                    <div class="absolute top-4 left-4">
+                        <span class="bg-pink-600 text-white px-3 py-1 rounded-full text-sm font-semibold">💬 Chat + Jeux</span>
+                    </div>
+                    <div class="absolute bottom-4 right-4">
+                        <span class="bg-white/90 text-gray-900 px-2 py-1 rounded text-xs font-medium">Firebase</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">ChatApp</h3>
+                    <p class="text-gray-600 text-sm mb-4">
+                        Messagerie instantanée révolutionnaire avec 5 mini-jeux multijoueurs intégrés. 
+                        Tic Tac Toe, Puissance 4, Snake et plus !
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs">React Native</span>
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs">Firebase</span>
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs">Redux</span>
+                        <span class="bg-pink-100 text-pink-800 px-2 py-1 rounded text-xs">Firestore</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <a href="https://github.com/Helton32/chatapp" target="_blank" 
+                           class="text-pink-600 hover:text-pink-800 font-semibold text-sm flex items-center">
+                            <svg class="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                            </svg>
+                            GitHub
+                        </a>
+                        <span class="text-xs text-gray-500">5 Jeux Intégrés</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Final -->
+    <section class="bg-gradient-to-r from-green-500 to-emerald-600 rounded-xl shadow-sm p-8 text-white text-center">
+        <h2 class="text-3xl font-bold mb-4">💬 Votre Projet Vous Intéresse ?</h2>
+        <p class="text-xl mb-8 opacity-90">
+            Discutons de votre projet lors d'une consultation vidéo WhatsApp personnalisée
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="{{ route('consultations.index') }}" 
+               class="inline-flex items-center bg-white text-green-600 px-8 py-4 rounded-xl font-semibold text-lg hover:bg-gray-50 transition-all shadow-lg">
+                <svg class="w-6 h-6 mr-3" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448c6.553 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+                </svg>
+                Réserver une consultation
+            </a>
+            <a href="{{ route('contact') }}" 
+               class="inline-flex items-center bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-lg hover:bg-white hover:text-green-600 transition-all">
+                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Contact gratuit
+            </a>
+        </div>
+        
+        <div class="mt-6 text-sm opacity-75">
+            📧 halick@yalink.fr • 📱 +33 7 48 66 28 87
+        </div>
+    </section>
 </x-app-layout>
